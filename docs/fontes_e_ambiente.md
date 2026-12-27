@@ -1,0 +1,54 @@
+# Fontes de dados e ambiente de desenvolvimento
+
+## Documentos e referências
+
+- Enunciado da atividade: requisitos, dicionário Silver, constraints, arquivos
+  de entrega e critérios de avaliação. A cópia de referência está em
+  `.local/referencias/enunciado_original.txt`, fora do Git.
+- [Pasta do professor — Projeto Módulo 1](https://drive.google.com/drive/folders/1J_0kDNI_2p3wHtmgbiwTpGD744beMvdL).
+- [Arquivos de apoio PostgreSQL](https://drive.google.com/drive/folders/1iK1NAPYLb8J6UVcrE25ludX-0r_USa4G):
+  `config.py`, `banco.py` e `.env.example`, fornecidos pelo professor. A
+  configuração utiliza `psycopg2`, blocos de 50.000 linhas, separador `;`,
+  encoding `latin-1` e banco padrão `transparencia`.
+- [Pasta de dados do professor](https://drive.google.com/drive/folders/1s9PEJJSWQds4qcs3x61cfGxA1WA15Ffm).
+- [ZIP de seis meses de 2025](https://drive.google.com/file/d/1R6re1574aCeqNfwJXQ_T7BwHCEsPfgvc/view).
+  ID do arquivo para configurar o download: `1R6re1574aCeqNfwJXQ_T7BwHCEsPfgvc`.
+- [README do projeto anterior](https://github.com/isabelagomesdacosta-gif/Pipeline_de_Risco_de_Credito_e_Relatorio_de_Cliente/blob/main/README.md):
+  referência do padrão de versionamento que vou manter neste projeto, com
+  branches `feat/`, commits no formato `tipo(escopo): descrição` e integração
+  por pull request para `main`.
+
+## Descompactação em Downloads
+
+Os arquivos estão descompactados em subpastas com os nomes dos respectivos
+ZIPs, na pasta Downloads. Os compactados originais estão preservados. Os
+tamanhos dos arquivos extraídos correspondem aos tamanhos registrados nos ZIPs.
+
+| Pasta em `C:\Users\isabe\Downloads` | Conteúdo |
+| --- | --- |
+| `viagens_2025_6meses` | Quatro CSVs de viagens, pagamentos, passagens e trechos |
+| `drive-download-20261227T195920Z-1-001` | `config.py`, `banco.py` e `.env.example` para PostgreSQL |
+| `drive-download-20261227T195931Z-1-001` | `config.py`, `banco.py` e `.env.example` para MySQL |
+
+| Arquivo CSV | Tamanho descompactado em bytes | Colunas no cabeçalho |
+| --- | ---: | ---: |
+| `2025_Viagem.csv` | 203.423.796 | 22 |
+| `2025_Pagamento.csv` | 115.155.136 | 10 |
+| `2025_Passagem.csv` | 42.030.917 | 19 |
+| `2025_Trecho.csv` | 124.302.973 | 14 |
+
+Na inspeção inicial, utilizei separador `;` e encoding `latin-1` para conferir
+os cabeçalhos. O primeiro cabeçalho de Trecho inclui um espaço ao final do nome
+do identificador; vou considerar essa diferença no mapeamento de colunas.
+As contagens de registros e as datas efetivas serão verificadas durante a carga.
+
+## Ambiente de desenvolvimento
+
+- Windows com PowerShell.
+- Python 3.11 e Python 3.14 instalados; Python 3.11 será a referência inicial.
+- Serviço `postgresql-x64-18` em execução.
+- Git/GitHub com branch principal `main` e branches `feat/` por etapa.
+- Perfil GitHub: `isabelagomesdacosta-gif`.
+
+Na etapa de banco e estrutura, vou configurar e testar a conexão com o
+PostgreSQL e criar o banco e as tabelas do projeto.
