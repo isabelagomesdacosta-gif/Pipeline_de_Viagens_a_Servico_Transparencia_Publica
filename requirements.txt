@@ -1,0 +1,2 @@
+# Conexao PostgreSQL utilizada no material de apoio da disciplina.
+psycopg2-binary==2.9.13
