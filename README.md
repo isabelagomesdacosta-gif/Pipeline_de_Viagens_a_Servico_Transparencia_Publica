@@ -11,8 +11,12 @@ Raw → Silver → Gold.
 
 Concluí e revisei o levantamento dos requisitos e o plano de trabalho.
 A preparação reúne a documentação inicial e as regras de versionamento.
-A próxima etapa é preparar a estrutura do projeto e criar as tabelas no
-PostgreSQL.
+Concluí a etapa 1 com a configuração do ambiente, as funções de conexão e o SQL
+das oito tabelas Raw e Silver. Criei o banco `transparencia` no PostgreSQL local
+e validei a modelagem tanto em uma instância isolada quanto no banco do projeto.
+As oito tabelas estão vazias, prontas para as próximas etapas do pipeline.
+Os resultados e os comandos de execução estão na
+[documentação da etapa 1](docs/etapa_01_banco_estrutura.md).
 
 Os dados e os arquivos de apoio estão descompactados em Downloads. O
 desenvolvimento seguirá os requisitos da atividade e o padrão de versionamento
@@ -56,7 +60,11 @@ reúne as referências e a localização dos arquivos de apoio.
 
 ## Execução e resultados
 
-As instruções serão adicionadas conforme as etapas forem implementadas e
-executadas. Ainda não existem resultados analíticos nem gráficos validados.
-Credenciais ficarão em `.env`; dados brutos e arquivos locais estão no
-`.gitignore`.
+A criação do banco pode ser executada com Python 3.11 e PostgreSQL 18,
+seguindo o [guia da etapa 1](docs/etapa_01_banco_estrutura.md). O SQL foi
+reexecutado com sucesso e as verificações de integridade passaram.
+
+Credenciais ficam em `.env`; dados brutos e arquivos locais estão no
+`.gitignore`. O [dicionário de dados](docs/dicionario_de_dados.md) documenta as
+oito tabelas. A próxima etapa será a extração automática e a carga Raw.
+A transformação, as métricas e os gráficos serão desenvolvidos depois da carga.

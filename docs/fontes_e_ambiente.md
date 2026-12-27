@@ -50,5 +50,7 @@ As contagens de registros e as datas efetivas serão verificadas durante a carga
 - Git/GitHub com branch principal `main` e branches `feat/` por etapa.
 - Perfil GitHub: `isabelagomesdacosta-gif`.
 
-Na etapa de banco e estrutura, vou configurar e testar a conexão com o
-PostgreSQL e criar o banco e as tabelas do projeto.
+A modelagem das oito tabelas está em `0_criar_banco.sql`, validada em uma
+instância isolada e no PostgreSQL 18.7 principal. O banco `transparencia`, na
+porta 5432, contém as oito tabelas vazias no schema `public`. As instruções e
+os resultados estão na [documentação da etapa 1](etapa_01_banco_estrutura.md).

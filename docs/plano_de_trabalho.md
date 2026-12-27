@@ -31,6 +31,11 @@ branch `feat/00-planejamento`, com integração por pull request para `main`.
 As próximas etapas seguirão o mesmo processo de revisão local antes da
 publicação.
 
+A etapa 1 também está concluída: o banco `transparencia` e as oito tabelas
+foram criados no PostgreSQL principal, com tipos e restrições conferidos,
+testes de integridade aprovados e reexecução do SQL verificada. A próxima
+etapa será a extração e a carga Raw na branch `feat/02-extracao-raw`.
+
 ## Requisitos obrigatórios
 
 - Banco PostgreSQL, permitido pelo enunciado e já utilizado no projeto anterior.
