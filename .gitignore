@@ -1,0 +1,33 @@
+# Credenciais e configuracoes locais
+.env
+.env.*
+!.env.example
+
+# Dados e materiais originais de referencia
+.local/
+data/
+*.zip
+*.csv
+*.sql.gz
+*.dump
+
+# Ambiente Python e caches
+.venv/
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+
+# Saidas de execucao
+logs/
+output/
+*.log
+
+# Editor e sistema
+.idea/
+.vscode/
+Thumbs.db
+Desktop.ini
