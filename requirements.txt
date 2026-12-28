@@ -1,2 +1,4 @@
 # Conexao PostgreSQL utilizada no material de apoio da disciplina.
 psycopg2-binary==2.9.13
+# Download HTTP do ZIP publico disponibilizado no Drive.
+requests==2.34.2
