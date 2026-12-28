@@ -9,21 +9,22 @@ Raw → Silver → Gold.
 
 ## Situação atual
 
-Concluí e revisei o levantamento dos requisitos e o plano de trabalho.
-A preparação reúne a documentação inicial e as regras de versionamento.
-Concluí a etapa 1 com a configuração do ambiente, as funções de conexão e o SQL
-das oito tabelas Raw e Silver. Criei o banco `transparencia` no PostgreSQL local
-e validei a modelagem tanto em uma instância isolada quanto no banco do projeto.
-Ao concluir a etapa 1, as oito tabelas estavam vazias e prontas para receber
-os dados das próximas etapas.
-Os resultados e os comandos de execução estão na
-[documentação da etapa 1](docs/etapa_01_banco_estrutura.md).
+Concluí as etapas 1 e 2: o banco `transparencia` está criado, e a extração
+automática carrega os quatro CSVs na Raw. Duas execuções completas mantiveram
+**1.879.385 registros**, sem duplicação causada pela reexecução.
 
-Na etapa 2, implementei e executei localmente a extração automática do ZIP e
-a carga Raw. Duas execuções completas mantiveram **1.879.385 registros**, sem
-duplicação causada pela reexecução. A etapa foi revisada e aprovada, com
-versionamento por branch e integração à `main` por pull request. Os detalhes estão no
-[guia da etapa 2](docs/etapa_02_extracao_raw.md).
+Implementei e validei localmente a etapa 3. A Silver contém **1.841.230
+registros**, com datas e valores tipados, chaves respeitadas e as colunas
+calculadas. Retirei 38.155 repetições exatas e registrei seu impacto financeiro.
+As viagens com órgão superior desconhecido foram preservadas com o rótulo
+original, e os saldos líquidos negativos da fonte estão sinalizados.
+
+A etapa 3 foi revisada e aprovada, com commits na branch
+`feat/03-transformacao-silver` e integração à `main` por pull request. Os
+procedimentos e os resultados estão nos guias de
+[banco e estrutura](docs/etapa_01_banco_estrutura.md),
+[extração e Raw](docs/etapa_02_extracao_raw.md) e
+[transformação Silver](docs/etapa_03_transformacao_silver.md).
 
 Os dados e os arquivos de apoio estão descompactados em Downloads. O
 desenvolvimento seguirá os requisitos da atividade e o padrão de versionamento
@@ -34,7 +35,8 @@ que utilizei no projeto anterior.
 O enunciado determina o uso de `viagens_2025_6meses.zip`, disponibilizado pelo
 professor, com quatro arquivos: `2025_Viagem.csv`, `2025_Pagamento.csv`,
 `2025_Passagem.csv` e `2025_Trecho.csv`. O recorte é apresentado pelo professor
-como janeiro a junho de 2025; as datas efetivas serão conferidas na carga.
+como janeiro a junho de 2025. A conferência identificou viagens que terminam
+em 2026; as datas originais foram preservadas e documentadas na transformação.
 
 O pipeline baixa esse ZIP automaticamente do Drive. O download manual foi
 utilizado na inspeção e na preparação inicial do projeto.
@@ -74,5 +76,7 @@ reexecutado com sucesso e as verificações de integridade passaram.
 Credenciais ficam em `.env`; dados brutos e arquivos locais estão no
 `.gitignore`. O [dicionário de dados](docs/dicionario_de_dados.md) documenta as
 oito tabelas. A carga Raw pode ser executada com `1_extrair.py`, conforme o
-[guia da etapa 2](docs/etapa_02_extracao_raw.md). A transformação Silver, as
-métricas e os gráficos serão desenvolvidos nas próximas etapas.
+[guia da etapa 2](docs/etapa_02_extracao_raw.md). A transformação é executada
+com `2_transformar.py`, conforme o
+[guia da etapa 3](docs/etapa_03_transformacao_silver.md). A Gold, as métricas e
+os gráficos serão desenvolvidos na próxima etapa.
