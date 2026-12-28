@@ -49,7 +49,17 @@ As conferências da carga e os 23 testes foram aprovados. A Silver contém
 1.841.230 registros, com 38.155 duplicatas exatas retiradas e nenhuma rejeição
 adicional nesta fonte. A etapa foi revisada e aprovada para publicação, com
 commits na branch `feat/03-transformacao-silver` e integração à `main` por pull
-request. A próxima etapa será a camada Gold e o notebook de análise.
+request.
+
+A etapa 4 está implementada e validada em `feat/04-gold-analises`, com quatro
+tabelas e quatro views Gold, sete consultas de negócio e sete gráficos no
+notebook executado. A construção e a leitura conferem os resultados contra
+a Silver, sem multiplicar custos nas junções. As regras de destinos, valores
+sigilosos e categorias inválidas estão no
+[guia da etapa 4](etapa_04_gold_analises.md). Os oito testes de integração e
+a execução do notebook foram aprovados. A etapa foi revisada e aprovada para
+publicação, com commits na branch e integração à `main` por pull request.
+A próxima etapa será a revisão da documentação e da entrega.
 
 ## Requisitos obrigatórios
 
@@ -103,10 +113,11 @@ documentar a origem de cada resultado no notebook.
 | Qual UF de destino aparece em mais trechos? | Gold com contagem de trechos por UF |
 | Qual órgão pagou mais no total? | Gold com soma dos pagamentos por órgão pagador |
 
-As perguntas 1, 3 e 4 formarão o bloco inicial de SQL, tabelas e gráficos.
-As perguntas 2, 5 e 6 formarão o bloco mínimo de Gold; a pergunta 7 completará
-a lista do enunciado. O desenho exato das tabelas e views Gold será definido
-depois de conhecer a qualidade e a granularidade das tabelas Silver.
+O notebook organiza o bloco A com órgãos superiores, maior duração e média
+por tipo de pagamento sobre a Silver. O bloco B contém destinos, transporte,
+UF e órgão pagador sobre a Gold. As sete perguntas são numeradas conforme
+essa ordem de leitura no notebook. A modelagem das tabelas e views está no
+[guia da etapa 4](etapa_04_gold_analises.md).
 
 ## Decisões que serão explicitadas durante a implementação
 

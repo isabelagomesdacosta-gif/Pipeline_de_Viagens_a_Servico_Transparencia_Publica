@@ -61,3 +61,9 @@ impacto documentado. As instruções e os resultados estão na
 [documentação da etapa 1](etapa_01_banco_estrutura.md) e no
 [guia da etapa 2](etapa_02_extracao_raw.md) e no
 [guia da etapa 3](etapa_03_transformacao_silver.md).
+
+A etapa 4 acrescenta quatro tabelas `gold_*` e quatro views `vw_gold_*` ao
+mesmo schema `public`. O notebook usa pandas e Matplotlib; NBClient executa
+as células e NBConvert gera a prévia HTML local. As versões diretas estão
+fixadas em `requirements.txt`. A modelagem, as referências técnicas e a
+execução estão no [guia da etapa 4](etapa_04_gold_analises.md).
