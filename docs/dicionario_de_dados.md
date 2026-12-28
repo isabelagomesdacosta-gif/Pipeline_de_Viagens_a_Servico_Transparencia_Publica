@@ -1,7 +1,7 @@
 # Dicionário de dados — Raw e Silver
 
 Na Raw, mantenho todos os campos dos CSVs na ordem original. Os nomes das
-colunas SQL seguem o padrão `snake_case`; os valores serão carregados como
+colunas SQL seguem o padrão `snake_case`; os valores são carregados como
 texto, preservando zeros à esquerda, vírgulas decimais, datas e campos vazios.
 A tipagem e o tratamento dos valores pertencem à etapa de transformação.
 

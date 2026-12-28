@@ -33,8 +33,14 @@ publicação.
 
 A etapa 1 também está concluída: o banco `transparencia` e as oito tabelas
 foram criados no PostgreSQL principal, com tipos e restrições conferidos,
-testes de integridade aprovados e reexecução do SQL verificada. A próxima
-etapa será a extração e a carga Raw na branch `feat/02-extracao-raw`.
+testes de integridade aprovados e reexecução do SQL verificada.
+
+A etapa 2 foi implementada e executada localmente na branch
+`feat/02-extracao-raw`, com download automático e carga dos quatro CSVs.
+Duas execuções mantiveram as mesmas contagens e os mesmos resumos de conteúdo.
+A etapa está concluída e aprovada para publicação, com commits na branch
+`feat/02-extracao-raw` e integração à `main` por pull request.
+A próxima etapa será a transformação Raw → Silver.
 
 ## Requisitos obrigatórios
 

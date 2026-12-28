@@ -40,7 +40,9 @@ tamanhos dos arquivos extraídos correspondem aos tamanhos registrados nos ZIPs.
 Na inspeção inicial, utilizei separador `;` e encoding `latin-1` para conferir
 os cabeçalhos. O primeiro cabeçalho de Trecho inclui um espaço ao final do nome
 do identificador; vou considerar essa diferença no mapeamento de colunas.
-As contagens de registros e as datas efetivas serão verificadas durante a carga.
+As contagens foram verificadas na carga Raw, descrita no
+[guia da etapa 2](etapa_02_extracao_raw.md). As datas efetivas serão analisadas
+na transformação Silver, quando esses campos receberem o tipo DATE.
 
 ## Ambiente de desenvolvimento
 
@@ -52,5 +54,8 @@ As contagens de registros e as datas efetivas serão verificadas durante a carga
 
 A modelagem das oito tabelas está em `0_criar_banco.sql`, validada em uma
 instância isolada e no PostgreSQL 18.7 principal. O banco `transparencia`, na
-porta 5432, contém as oito tabelas vazias no schema `public`. As instruções e
-os resultados estão na [documentação da etapa 1](etapa_01_banco_estrutura.md).
+porta 5432, contém as oito tabelas no schema `public`. Depois da execução local
+da etapa 2, a Raw contém 1.879.385 registros e as quatro tabelas Silver
+permanecem vazias. As instruções e os resultados estão na
+[documentação da etapa 1](etapa_01_banco_estrutura.md) e no
+[guia da etapa 2](etapa_02_extracao_raw.md).
