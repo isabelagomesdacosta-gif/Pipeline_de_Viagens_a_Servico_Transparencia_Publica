@@ -146,7 +146,7 @@ O relatório comparativo das execuções está em
 A conferência completa da segunda carga também foi aprovada para as quatro
 tabelas: as contagens e os resumos de todos os campos coincidiram entre CSV,
 manifesto e PostgreSQL. Os checksums do ZIP e dos CSVs foram confirmados.
-As quatro tabelas Silver continuam com zero registros. O resultado está em
+Ao final da etapa 2, as quatro tabelas Silver estavam vazias. O resultado está em
 `.local/verificacoes/resultado_raw.json`.
 
 ## Testes automatizados

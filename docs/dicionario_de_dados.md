@@ -206,8 +206,16 @@ NOT NULL. A UNIQUE composta segue o comportamento padrão do PostgreSQL para
 valores nulos. O tratamento de valores ausentes e de sequências inválidas será
 definido na transformação, após o diagnóstico dos dados.
 
-`valor_total` e `duracao_dias` são colunas comuns, preenchidas pelo futuro
-`2_transformar.py`. As fórmulas serão documentadas junto à transformação.
+`valor_total` e `duracao_dias` são preenchidos por `2_transformar.py`:
+
+- `valor_total = valor_diarias + valor_passagens + valor_outros_gastos - valor_devolucao`.
+- `duracao_dias = data_fim - data_inicio`, com duração zero no mesmo dia.
+
+Se faltar um componente necessário, o resultado calculado fica NULL. A
+transformação mantém o rótulo original `Sem informação` no órgão superior
+como categoria desconhecida; um campo fisicamente vazio continua sujeito ao
+NOT NULL. As demais regras estão no
+[guia da etapa 3](etapa_03_transformacao_silver.md).
 
 ## Referências
 

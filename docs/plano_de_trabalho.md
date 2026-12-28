@@ -40,7 +40,16 @@ A etapa 2 foi implementada e executada localmente na branch
 Duas execuções mantiveram as mesmas contagens e os mesmos resumos de conteúdo.
 A etapa está concluída e aprovada para publicação, com commits na branch
 `feat/02-extracao-raw` e integração à `main` por pull request.
-A próxima etapa será a transformação Raw → Silver.
+A etapa 3 está implementada localmente na branch
+`feat/03-transformacao-silver`, com conversões explícitas, colunas calculadas,
+deduplicação e registro dos descartes. A regra financeira adotada remove
+repetições exatas de todos os campos Raw e quantifica o impacto. O rótulo
+original de órgão desconhecido é preservado para manter os fatos relacionados.
+As conferências da carga e os 23 testes foram aprovados. A Silver contém
+1.841.230 registros, com 38.155 duplicatas exatas retiradas e nenhuma rejeição
+adicional nesta fonte. A etapa foi revisada e aprovada para publicação, com
+commits na branch `feat/03-transformacao-silver` e integração à `main` por pull
+request. A próxima etapa será a camada Gold e o notebook de análise.
 
 ## Requisitos obrigatórios
 
@@ -105,8 +114,8 @@ depois de conhecer a qualidade e a granularidade das tabelas Silver.
   registrando a origem Portal da Transparência descrita no enunciado.
 - Manter os arquivos numerados na raiz e a documentação em `docs/`, preservando
   a sequência de execução pedida e o escopo de Python, PostgreSQL e notebook.
-- Definir e documentar se a duração conta o dia inicial e como devoluções
-  participam do custo total. O enunciado não apresenta as fórmulas completas.
+- Calcular a duração como dias decorridos entre as datas, com zero no mesmo
+  dia, e subtrair devoluções da soma de diárias, passagens e outros gastos.
 - Definir o tratamento de nulos, duplicatas, valores inválidos e referências
   ausentes após diagnóstico; não excluir dados silenciosamente.
 - Evitar multiplicação de custos ao juntar viagens, pagamentos e trechos.

@@ -55,7 +55,9 @@ na transformação Silver, quando esses campos receberem o tipo DATE.
 A modelagem das oito tabelas está em `0_criar_banco.sql`, validada em uma
 instância isolada e no PostgreSQL 18.7 principal. O banco `transparencia`, na
 porta 5432, contém as oito tabelas no schema `public`. Depois da execução local
-da etapa 2, a Raw contém 1.879.385 registros e as quatro tabelas Silver
-permanecem vazias. As instruções e os resultados estão na
+da etapa 2, a Raw contém 1.879.385 registros. A transformação local da etapa 3
+produziu 1.841.230 registros Silver, com 38.155 repetições exatas retiradas e
+impacto documentado. As instruções e os resultados estão na
 [documentação da etapa 1](etapa_01_banco_estrutura.md) e no
-[guia da etapa 2](etapa_02_extracao_raw.md).
+[guia da etapa 2](etapa_02_extracao_raw.md) e no
+[guia da etapa 3](etapa_03_transformacao_silver.md).
