@@ -40,7 +40,9 @@ TAMANHO_BLOCO = 50_000
 
 ARQUIVOS = {
     "viagem": {"csv": f"{ANO}_Viagem.csv", "tabela_raw": "raw_viagem"},
-    "pagamento": {"csv": f"{ANO}_Pagamento.csv", "tabela_raw": "raw_pagamento"},
+    "pagamento": {
+        "csv": f"{ANO}_Pagamento.csv", "tabela_raw": "raw_pagamento",
+    },
     "passagem": {"csv": f"{ANO}_Passagem.csv", "tabela_raw": "raw_passagem"},
     "trecho": {"csv": f"{ANO}_Trecho.csv", "tabela_raw": "raw_trecho"},
 }
