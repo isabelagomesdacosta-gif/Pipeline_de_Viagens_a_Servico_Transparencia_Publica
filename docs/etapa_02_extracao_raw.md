@@ -178,7 +178,8 @@ terminar. Não utilizam as tabelas do banco `transparencia`.
 O ZIP, os CSVs, os manifestos e os relatórios locais ficam fora do Git, assim
 como o `.env`. Os arquivos de código e documentação foram revisados e
 aprovados para publicação, com commits separados para mapeamento, extração,
-verificações e documentação. A próxima etapa será a transformação Raw → Silver.
+verificações e documentação. A transformação posterior está documentada no
+[guia da etapa 3](etapa_03_transformacao_silver.md).
 
 ## Referências técnicas
 

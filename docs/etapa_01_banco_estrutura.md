@@ -4,7 +4,7 @@
 
 Iniciei a etapa na branch `feat/01-banco-estrutura`, a partir da `main` após
 a integração do planejamento. Este primeiro passo prepara a configuração e
-a conexão que serão utilizadas na criação do banco e na carga dos dados.
+a conexão utilizadas na criação do banco e na carga dos dados.
 
 | Arquivo | Função |
 | --- | --- |
@@ -19,9 +19,9 @@ com BOM. Nas funções de banco, os cursores são fechados ao final das operaç�
 e as transações são desfeitas em caso de erro. A mensagem de falha de conexão
 orienta a conferir a configuração sem reproduzir os detalhes das credenciais.
 
-As funções `executar` e `inserir_em_lote` confirmam cada operação. Na etapa de
-extração, a estratégia de transação da carga completa ainda será definida para
-tratar falhas entre lotes e a reexecução do pipeline.
+As funções `executar` e `inserir_em_lote` confirmam cada operação. A extração
+utiliza o cursor diretamente e controla a transação da carga completa,
+conforme implementado na [etapa 2](etapa_02_extracao_raw.md).
 
 ## Preparar o ambiente
 
@@ -73,7 +73,7 @@ a estrutura de uma tabela já existente; mudanças em estruturas anteriores
 precisam de migração explícita. A criação das oito tabelas ocorre em uma
 transação. A criação do database fica fora dela, como exige o PostgreSQL.
 
-`valor_total` e `duracao_dias` serão preenchidos na transformação. Esta etapa
+`valor_total` e `duracao_dias` são preenchidos na transformação. Esta etapa
 define as colunas e os tipos, sem calcular métricas ou carregar os CSVs.
 
 ## Executar no banco do projeto
@@ -146,8 +146,8 @@ A etapa 1 está concluída e validada. O versionamento segue a branch
 `feat/01-banco-estrutura`, com commits separados para configuração, SQL,
 testes e documentação, e integração à `main` por pull request.
 
-A próxima etapa é a extração automática do ZIP e a carga dos quatro CSVs na
-camada Raw. Nenhum dado real foi carregado nesta etapa.
+Nenhum dado real foi carregado durante a criação inicial do banco. A carga
+posterior está documentada no [guia da etapa 2](etapa_02_extracao_raw.md).
 
 ## Referências técnicas
 
