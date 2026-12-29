@@ -14,7 +14,7 @@
 - [ZIP de seis meses de 2025](https://drive.google.com/file/d/1R6re1574aCeqNfwJXQ_T7BwHCEsPfgvc/view).
   ID do arquivo para configurar o download: `1R6re1574aCeqNfwJXQ_T7BwHCEsPfgvc`.
 - [README do projeto anterior](https://github.com/isabelagomesdacosta-gif/Pipeline_de_Risco_de_Credito_e_Relatorio_de_Cliente/blob/main/README.md):
-  referência do padrão de versionamento que vou manter neste projeto, com
+  referência do padrão de versionamento mantido neste projeto, com
   branches `feat/`, commits no formato `tipo(escopo): descrição` e integração
   por pull request para `main`.
 
@@ -39,22 +39,22 @@ tamanhos dos arquivos extraídos correspondem aos tamanhos registrados nos ZIPs.
 
 Na inspeção inicial, utilizei separador `;` e encoding `latin-1` para conferir
 os cabeçalhos. O primeiro cabeçalho de Trecho inclui um espaço ao final do nome
-do identificador; vou considerar essa diferença no mapeamento de colunas.
+do identificador; o mapeamento de colunas considera essa diferença.
 As contagens foram verificadas na carga Raw, descrita no
-[guia da etapa 2](etapa_02_extracao_raw.md). As datas efetivas serão analisadas
-na transformação Silver, quando esses campos receberem o tipo DATE.
+[guia da etapa 2](etapa_02_extracao_raw.md). As datas foram conferidas na
+transformação Silver e no notebook; há términos de viagem até 05/04/2026.
 
 ## Ambiente de desenvolvimento
 
 - Windows com PowerShell.
-- Python 3.11 e Python 3.14 instalados; Python 3.11 será a referência inicial.
+- Python 3.11.9 utilizado na validação, com ambiente virtual `.venv311`.
 - Serviço `postgresql-x64-18` em execução.
 - Git/GitHub com branch principal `main` e branches `feat/` por etapa.
 - Perfil GitHub: `isabelagomesdacosta-gif`.
 
-A modelagem das oito tabelas está em `0_criar_banco.sql`, validada em uma
+A modelagem inicial das oito tabelas está em `0_criar_banco.sql`, validada em uma
 instância isolada e no PostgreSQL 18.7 principal. O banco `transparencia`, na
-porta 5432, contém as oito tabelas no schema `public`. Depois da execução local
+porta 5432, utiliza o schema `public`. Depois da execução local
 da etapa 2, a Raw contém 1.879.385 registros. A transformação local da etapa 3
 produziu 1.841.230 registros Silver, com 38.155 repetições exatas retiradas e
 impacto documentado. As instruções e os resultados estão na
@@ -67,3 +67,11 @@ mesmo schema `public`. O notebook usa pandas e Matplotlib; NBClient executa
 as células e NBConvert gera a prévia HTML local. As versões diretas estão
 fixadas em `requirements.txt`. A modelagem, as referências técnicas e a
 execução estão no [guia da etapa 4](etapa_04_gold_analises.md).
+
+O conjunto completo possui 12 tabelas comuns e quatro views: quatro Raw,
+quatro Silver, quatro Gold e suas quatro views. O
+[dicionário de dados](dicionario_de_dados.md) cobre as três camadas. A revisão
+da documentação e dos requisitos está no
+[guia da etapa 5](etapa_05_revisao_entrega.md). As instruções para uma nova
+cópia do projeto estão no [README](../README.md); os caminhos de Downloads
+acima registram somente os materiais inspecionados durante a preparação.
