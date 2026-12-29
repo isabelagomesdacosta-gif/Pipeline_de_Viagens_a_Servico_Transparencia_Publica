@@ -9,14 +9,14 @@
 5. Criar o repositório após a primeira aprovação e registrar as etapas com
    branches e commits pequenos, integrando por pull request para `main`.
 
-Vou manter o padrão que utilizei no projeto anterior: `feat/NN-descricao` para
+Mantenho o padrão que utilizei no projeto anterior: `feat/NN-descricao` para
 branches e `tipo(escopo): descrição` para commits. Exemplos de mensagens:
 `feat(banco): cria tabelas raw e silver` e
 `docs(raw): documenta carga e verificacao de reexecucao`.
 
 ## Etapas e evidências esperadas
 
-| Etapa | Entrega local | Evidência para validação | Branch prevista |
+| Etapa | Entrega local | Evidência para validação | Branch |
 | --- | --- | --- | --- |
 | Preparação | Leitura dos requisitos, fontes, plano e proteção de arquivos locais | Documentação revisável e materiais localizados | `feat/00-planejamento` |
 | 1 — Banco e estrutura | `config.py`, `banco.py`, `.env.example`, dependências, `0_criar_banco.sql` e dicionário | Oito tabelas; colunas Raw conferidas com os CSVs; PK, FK e oito constraints extras Silver verificadas | `feat/01-banco-estrutura` |
@@ -26,10 +26,9 @@ branches e `tipo(escopo): descrição` para commits. Exemplos de mensagens:
 | 5 — Revisão da entrega | README completo, instruções e conclusões | Execução em ordem, requisitos conferidos, links e documentação revisados | `feat/05-documentacao-entrega` |
 
 A etapa 1 corresponde à fase 0 do enunciado; a preparação é anterior às fases
-de implementação. A preparação está concluída e aprovada para publicação na
-branch `feat/00-planejamento`, com integração por pull request para `main`.
-As próximas etapas seguirão o mesmo processo de revisão local antes da
-publicação.
+de implementação. A preparação e as etapas 1 a 4 foram revisadas e publicadas
+nas respectivas branches, com integração por pull request para `main`.
+O histórico preserva os commits de cada funcionalidade e as branches.
 
 A etapa 1 também está concluída: o banco `transparencia` e as oito tabelas
 foram criados no PostgreSQL principal, com tipos e restrições conferidos,
@@ -40,7 +39,7 @@ A etapa 2 foi implementada e executada localmente na branch
 Duas execuções mantiveram as mesmas contagens e os mesmos resumos de conteúdo.
 A etapa está concluída e aprovada para publicação, com commits na branch
 `feat/02-extracao-raw` e integração à `main` por pull request.
-A etapa 3 está implementada localmente na branch
+A etapa 3 foi implementada na branch
 `feat/03-transformacao-silver`, com conversões explícitas, colunas calculadas,
 deduplicação e registro dos descartes. A regra financeira adotada remove
 repetições exatas de todos os campos Raw e quantifica o impacto. O rótulo
@@ -59,7 +58,16 @@ sigilosos e categorias inválidas estão no
 [guia da etapa 4](etapa_04_gold_analises.md). Os oito testes de integração e
 a execução do notebook foram aprovados. A etapa foi revisada e aprovada para
 publicação, com commits na branch e integração à `main` por pull request.
-A próxima etapa será a revisão da documentação e da entrega.
+
+A etapa 5 está concluída e revisada em `feat/05-documentacao-entrega`.
+O README apresenta a execução do início ao fim, técnicas, resultados e
+melhorias; o dicionário inclui a Gold, e os guias refletem o estado atual.
+A revisão reúne 43 testes aprovados, validação independente da modelagem e
+conferências de dados, notebook, dependências e links. O
+[guia da etapa 5](etapa_05_revisao_entrega.md) relaciona os requisitos do
+enunciado às evidências. A revisão foi validada e aprovada para publicação,
+com commits por assunto e integração à `main` por pull request. A submissão
+do link no AVA continua pendente.
 
 ## Requisitos obrigatórios
 
@@ -100,10 +108,10 @@ chaves e das restrições obrigatórias de identificação e relacionamento.
 ## Perguntas de negócio
 
 O roteiro de Gold pede três perguntas iniciais e mais três sobre agregações.
-Como a lista geral contém sete perguntas, vou responder a todas elas e
-documentar a origem de cada resultado no notebook.
+Como a lista geral contém sete perguntas, respondi a todas elas e
+documentei a origem de cada resultado no notebook.
 
-| Pergunta | Caminho de análise previsto |
+| Pergunta | Caminho de análise implementado |
 | --- | --- |
 | Quais os cinco órgãos com maior custo total? | Agregação das viagens por órgão superior |
 | Quais os três destinos com maior custo médio por viagem? | Gold de destinos com viagens distintas e regra explícita para viagens com vários destinos |
@@ -119,7 +127,7 @@ UF e órgão pagador sobre a Gold. As sete perguntas são numeradas conforme
 essa ordem de leitura no notebook. A modelagem das tabelas e views está no
 [guia da etapa 4](etapa_04_gold_analises.md).
 
-## Decisões que serão explicitadas durante a implementação
+## Decisões implementadas
 
 - Usar o ZIP do professor para a execução, conforme o requisito específico,
   registrando a origem Portal da Transparência descrita no enunciado.

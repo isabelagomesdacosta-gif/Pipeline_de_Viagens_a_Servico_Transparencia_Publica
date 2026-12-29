@@ -1,9 +1,13 @@
-# Dicionário de dados — Raw e Silver
+# Dicionário de dados — Raw, Silver e Gold
 
 Na Raw, mantenho todos os campos dos CSVs na ordem original. Os nomes das
 colunas SQL seguem o padrão `snake_case`; os valores são carregados como
 texto, preservando zeros à esquerda, vírgulas decimais, datas e campos vazios.
 A tipagem e o tratamento dos valores pertencem à etapa de transformação.
+
+Na Silver, chave primária (PK) identifica cada registro; chave estrangeira
+(FK) exige a existência da viagem referenciada. Na Gold, cada linha representa
+um grupo analítico, conforme a granularidade descrita nas seções finais.
 
 ## Camada Raw
 
@@ -203,8 +207,8 @@ identificação e relacionamento. Todas estão declaradas dentro dos respectivos
 
 Os CHECKs de valores não negativos aceitam NULL quando a coluna não possui
 NOT NULL. A UNIQUE composta segue o comportamento padrão do PostgreSQL para
-valores nulos. O tratamento de valores ausentes e de sequências inválidas será
-definido na transformação, após o diagnóstico dos dados.
+valores nulos. O tratamento de valores ausentes e de sequências inválidas está
+definido na transformação e no guia da etapa 3.
 
 `valor_total` e `duracao_dias` são preenchidos por `2_transformar.py`:
 
@@ -216,6 +220,105 @@ transformação mantém o rótulo original `Sem informação` no órgão superio
 como categoria desconhecida; um campo fisicamente vazio continua sujeito ao
 NOT NULL. As demais regras estão no
 [guia da etapa 3](etapa_03_transformacao_silver.md).
+
+## Camada Gold
+
+As quatro tabelas comuns são criadas pelo SQL
+[3_criar_gold.sql](../sql/3_criar_gold.sql) e atualizadas por `gold.py`.
+Cada uma possui uma view de mesmo nome com prefixo `vw_`, com as mesmas
+colunas e tipos. As tabelas guardam a execução confirmada; as views consultam
+a Silver atual. Os campos abaixo foram conferidos no catálogo PostgreSQL.
+
+As agregações herdam as medidas da Silver. `COUNT` retorna BIGINT;
+somas e médias decimais retornam NUMERIC sem uma nova precisão/escala fixa.
+As médias não são arredondadas no banco para duas casas: o arredondamento
+ocorre na apresentação monetária. Contagens de filhos ausentes são zero;
+uma soma ou média sem valores observados pode ser NULL.
+
+As chaves e restrições das tabelas Silver protegem os registros de origem.
+As tabelas Gold são resultados de agregação, sem novos IDs automáticos,
+PK ou FK declarados. As combinações de agrupamento definem sua granularidade;
+algumas dimensões podem conter NULL ou rótulos de ausência da fonte.
+
+### `gold_orgaos_viagens` / `vw_gold_orgaos_viagens`
+
+Uma linha por código e nome do órgão superior. Pagamentos, passagens e
+trechos são agregados por viagem antes das junções, para não repetir custos.
+
+| Coluna | Tipo | Significado |
+| --- | --- | --- |
+| `cod_orgao_superior` | `VARCHAR(20)` | Código do órgão; pode ser NULL |
+| `nome_orgao_superior` | `VARCHAR(255)` | Nome ou rótulo original de desconhecimento |
+| `orgao_identificado` | `BOOLEAN` | Distingue nomes identificados dos rótulos previstos de ausência, sigilo ou invalidez |
+| `qtd_viagens` | `BIGINT` | Número de viagens do grupo |
+| `viagens_com_custo` | `BIGINT` | Viagens com `valor_total` não nulo |
+| `custo_total` | `NUMERIC` | Soma do custo líquido das viagens |
+| `custo_medio_viagem` | `NUMERIC` | Média dos custos líquidos observados |
+| `duracao_media_dias` | `NUMERIC` | Média das durações não nulas, em dias decorridos |
+| `qtd_pagamentos` | `BIGINT` | Quantidade de pagamentos relacionados |
+| `valor_pagamentos` | `NUMERIC` | Soma dos valores de pagamentos, como medida separada do custo da viagem |
+| `qtd_passagens` | `BIGINT` | Quantidade de passagens detalhadas relacionadas |
+| `valor_passagens_detalhadas` | `NUMERIC` | Soma de `silver_passagem.valor_passagem` |
+| `taxas_servico` | `NUMERIC` | Soma de `silver_passagem.taxa_servico` |
+| `qtd_trechos` | `BIGINT` | Quantidade de trechos relacionados |
+| `viagens_sem_trecho` | `BIGINT` | Viagens que não possuem trecho na Silver |
+
+### `gold_destinos_viagens` / `vw_gold_destinos_viagens`
+
+Uma linha por cidade e UF de destino. Antes da agregação, seleciono os pares
+distintos viagem/cidade/UF; visitas repetidas no mesmo destino não repetem
+a viagem na média.
+
+| Coluna | Tipo | Significado |
+| --- | --- | --- |
+| `destino_cidade` | `VARCHAR(80)` | Nome da cidade de destino do trecho |
+| `destino_uf` | `VARCHAR(40)` | Nome da UF na fonte; pode ser NULL ou conter rótulo não reconhecido |
+| `cidade_identificada` | `BOOLEAN` | Indica que o nome da cidade não é NULL |
+| `qtd_viagens` | `BIGINT` | Viagens distintas associadas ao destino |
+| `viagens_com_custo` | `BIGINT` | Viagens associadas com custo não nulo; denominador da média |
+| `soma_custo_viagens_associadas` | `NUMERIC` | Soma do custo completo das viagens associadas; não é despesa exclusiva da cidade |
+| `custo_medio_viagem` | `NUMERIC` | Média do custo completo das viagens associadas |
+
+Uma viagem com vários destinos participa de vários grupos. A soma dos custos
+associados entre destinos não é aditiva nem representa o custo global.
+A Silver de trechos não contém país; cidades homônimas sem UF podem ficar
+combinadas. Ausência de UF não determina que o destino seja internacional.
+
+### `gold_trechos_destino` / `vw_gold_trechos_destino`
+
+Uma linha por UF de destino e meio de transporte, incluindo categorias
+ausentes ou inválidas. O ranking de UFs na análise seleciona os nomes das
+27 unidades federativas reconhecidas; os demais grupos ficam na cobertura.
+
+| Coluna | Tipo | Significado |
+| --- | --- | --- |
+| `destino_uf` | `VARCHAR(40)` | UF ou rótulo da fonte; pode ser NULL |
+| `meio_transporte` | `VARCHAR(50)` | Meio de transporte ou rótulo da fonte |
+| `qtd_trechos` | `BIGINT` | Quantidade de trechos no grupo |
+| `viagens_associadas` | `BIGINT` | Viagens distintas dentro do grupo; não é aditiva entre grupos |
+
+### `gold_pagamentos` / `vw_gold_pagamentos`
+
+Uma linha por órgão pagador e tipo de pagamento. Órgão pagador é diferente
+de órgão superior. O rótulo `Sigiloso` permanece na tabela e nos totais,
+mas não identifica uma instituição no ranking nominal.
+
+| Coluna | Tipo | Significado |
+| --- | --- | --- |
+| `nome_orgao_pagador` | `VARCHAR(255)` | Nome do pagador, rótulo da fonte ou NULL |
+| `tipo_pagamento` | `VARCHAR(50)` | Tipo de pagamento definido na Silver |
+| `orgao_identificado` | `BOOLEAN` | Distingue nomes identificados de ausência, sigilo ou invalidez |
+| `qtd_pagamentos` | `BIGINT` | Quantidade de registros de pagamento |
+| `pagamentos_com_valor` | `BIGINT` | Pagamentos com valor não nulo; denominador da média |
+| `viagens_associadas` | `BIGINT` | Viagens distintas no grupo; não é aditiva entre grupos |
+| `valor_total` | `NUMERIC` | Soma dos pagamentos do grupo; não é o `valor_total` de viagem |
+| `valor_medio_pagamento` | `NUMERIC` | Média por pagamento com valor observado |
+
+Para recompor uma média por tipo a partir de vários pagadores, uso
+`SUM(valor_total) / SUM(pagamentos_com_valor)`, protegendo o denominador zero.
+Não calculo a média simples das médias dos grupos. As regras completas,
+as consultas e as reconciliações estão no
+[guia da etapa 4](etapa_04_gold_analises.md).
 
 ## Referências
 

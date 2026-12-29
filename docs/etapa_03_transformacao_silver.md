@@ -33,8 +33,9 @@ transação: a fonte não fornece um identificador único de pagamento ou passag
 A deduplicação é um critério de tratamento desta análise, aplicado a todos os
 campos originais do respectivo CSV.
 
-Também há lacunas em campos opcionais, como cargo, data de emissão e UF em
-deslocamentos internacionais. Esses valores não são preenchidos por inferência.
+Também há lacunas em campos opcionais, como cargo, data de emissão e UF de
+destino. Esses valores não são preenchidos por inferência; ausência de UF não
+determina que o deslocamento seja internacional.
 Os diagnósticos agregados estão em `.local/verificacoes/`, fora do Git.
 
 O campo obrigatório de órgão superior traz o rótulo original **`Sem informação`**
@@ -140,8 +141,9 @@ flowchart TD
 ```
 
 Leio a Raw em blocos de 50.000 registros e preparo os candidatos em tabelas
-temporárias. As oito tabelas permanentes do projeto continuam as mesmas;
-as tabelas de preparação são removidas automaticamente ao final da transação.
+temporárias. Esta etapa utiliza as oito tabelas permanentes Raw/Silver,
+sem criar outras tabelas permanentes; as tabelas de preparação são removidas
+automaticamente ao final da transação. As tabelas Gold são da etapa 4.
 
 A publicação da Silver só começa depois da classificação e do registro dos
 descartes. O `TRUNCATE` inclui as quatro tabelas, com `RESTART IDENTITY`, sem
@@ -278,7 +280,8 @@ de descartes. Todos esses artefatos ficam fora do Git.
 A etapa 3 está concluída, validada e aprovada, com 23 testes aprovados.
 Os commits separam conversões e especificação, transformação, verificações
 e documentação. A integração à `main` segue o fluxo de pull request.
-A próxima etapa será a criação da Gold e do notebook de análise.
+A Gold e o notebook de análise estão documentados no
+[guia da etapa 4](etapa_04_gold_analises.md).
 
 ## Referências técnicas
 
